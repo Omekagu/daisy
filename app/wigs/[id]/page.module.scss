@@ -1,0 +1,329 @@
+@use '../../../styles/shared' as *;
+
+.page {
+  @include container;
+  padding-block: $space-12;
+  min-height: calc(100vh - $header-height);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-12;
+  align-items: start;
+
+  @include respond-to(lg) {
+    grid-template-columns: 1fr;
+    gap: $space-8;
+  }
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.mainImage {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: $radius-2xl;
+  overflow: hidden;
+  background: $gray-100;
+}
+
+.mainImg {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+.mainPlaceholder {
+  width: 100%;
+  height: 100%;
+  @include flex-center;
+  flex-direction: column;
+  gap: $space-3;
+  background: linear-gradient(135deg, lighten($rose, 20%), $primary-100);
+  color: $primary;
+  font-size: 4rem;
+}
+
+.thumbRow {
+  display: flex;
+  gap: $space-2;
+  overflow-x: auto;
+}
+
+.thumb {
+  flex-shrink: 0;
+  width: 4.5rem;
+  height: 5rem;
+  border-radius: $radius-xl;
+  overflow: hidden;
+  background: $gray-100;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.15s ease;
+
+  &--active { border-color: $rose; }
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.breadcrumb {
+  font-size: 0.875rem;
+  color: $gray-400;
+  display: flex;
+  gap: $space-2;
+
+  a { &:hover { color: $primary; } }
+  span { color: $gray-300; }
+}
+
+.title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  font-family: $font-serif;
+  color: $gray-900;
+  line-height: 1.2;
+}
+
+.availBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-2 $space-4;
+  border-radius: $radius-full;
+  font-size: 0.875rem;
+  font-weight: 600;
+
+  &--available {
+    background: $success-light;
+    color: darken($success, 12%);
+  }
+
+  &--unavailable {
+    background: $error-light;
+    color: darken($error, 12%);
+  }
+}
+
+.pricingCard {
+  background: $cream;
+  border-radius: $radius-xl;
+  padding: $space-5;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: $space-2;
+}
+
+.rentPrice {
+  font-size: 2rem;
+  font-weight: 800;
+  color: $gray-900;
+  letter-spacing: -0.02em;
+}
+
+.perDay {
+  font-size: 1rem;
+  color: $gray-400;
+}
+
+.depositRow {
+  font-size: 0.9375rem;
+  color: $gray-600;
+
+  strong { font-weight: 700; color: $gray-800; }
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-3;
+}
+
+.spec {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+
+  .specLabel {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: $gray-400;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .specValue {
+    font-size: 0.9375rem;
+    color: $gray-700;
+    font-weight: 500;
+    text-transform: capitalize;
+  }
+}
+
+.description {
+  font-size: 0.9375rem;
+  color: $gray-600;
+  line-height: 1.8;
+}
+
+// Rental form
+.rentalForm {
+  background: $white;
+  border: 1.5px solid $gray-100;
+  border-radius: $radius-2xl;
+  padding: $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  box-shadow: $shadow-sm;
+}
+
+.rentalTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: $gray-900;
+  margin-bottom: $space-1;
+}
+
+.dateGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-3;
+
+  @include respond-to(sm) { grid-template-columns: 1fr; }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.label {
+  @include label;
+}
+
+.input {
+  @include input;
+}
+
+.summaryBox {
+  background: $cream;
+  border-radius: $radius-lg;
+  padding: $space-4;
+  font-size: 0.9375rem;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.summaryRow {
+  @include flex-between;
+  color: $gray-600;
+}
+
+.summaryTotal {
+  @include flex-between;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: $gray-900;
+  padding-top: $space-3;
+  border-top: 1.5px solid $gray-200;
+}
+
+.rentBtn {
+  @include btn($rose, $white, darken($rose, 10%));
+  width: 100%;
+  font-size: 1rem;
+  padding: 0.875rem;
+
+  &:disabled {
+    background: $gray-200;
+    color: $gray-400;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+.unavailableNote {
+  font-size: 0.875rem;
+  color: $error;
+  text-align: center;
+}
+
+.addressField {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+// Reviews
+.reviews {
+  margin-top: $space-16;
+  padding-top: $space-10;
+  border-top: 2px solid $gray-100;
+}
+
+.reviewsTitle {
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-family: $font-serif;
+  color: $gray-900;
+  margin-bottom: $space-6;
+}
+
+.reviewsList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.review {
+  background: $white;
+  border-radius: $radius-xl;
+  padding: $space-5;
+  box-shadow: $shadow-xs;
+}
+
+.reviewHeader {
+  @include flex-between;
+  margin-bottom: $space-3;
+}
+
+.reviewerName { font-weight: 600; color: $gray-800; }
+.reviewDate { font-size: 0.8125rem; color: $gray-400; }
+
+.reviewStars {
+  display: flex;
+  gap: 2px;
+  color: $gold;
+  margin-bottom: $space-2;
+}
+
+.reviewComment {
+  font-size: 0.9375rem;
+  color: $gray-600;
+  line-height: 1.7;
+}
+
+.noReviews {
+  font-size: 0.9375rem;
+  color: $gray-400;
+  font-style: italic;
+}

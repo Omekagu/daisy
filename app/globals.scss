@@ -1,0 +1,254 @@
+@use '../styles/shared' as *;
+
+// =============================================================================
+// RESET
+// =============================================================================
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: $font-sans;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: $gray-900;
+  background-color: $cream;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+// =============================================================================
+// GLOBAL UTILITIES
+// =============================================================================
+
+.sr-only {
+  @include visually-hidden;
+}
+
+.container {
+  @include container;
+}
+
+// Buttons
+.btn-primary {
+  @include btn($ink, $white, $ink-light);
+}
+
+.btn-secondary {
+  @include btn($gold, $ink, $gold-dark);
+}
+
+.btn-outline {
+  @include btn-outline($ink, $ink);
+}
+
+.btn-outline-white {
+  @include btn-outline($white, rgba($white, 0.2));
+}
+
+.btn-ghost {
+  @include btn(transparent, $gray-700, $gray-100);
+}
+
+// Form elements
+.input {
+  @include input;
+}
+
+.label {
+  @include label;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin-bottom: $space-5;
+}
+
+// Cards
+.card {
+  @include card;
+}
+
+// Badges
+.badge-success {
+  @include badge($success-light, darken($success, 10%));
+}
+
+.badge-error {
+  @include badge($error-light, darken($error, 10%));
+}
+
+.badge-warning {
+  @include badge($warning-light, darken($warning, 15%));
+}
+
+.badge-primary {
+  @include badge($ink-100, $ink);
+}
+
+.badge-gold {
+  @include badge($gold-100, $gold-dark);
+}
+
+// Typography helpers
+.text-gradient {
+  @include gradient-text;
+}
+
+.font-serif {
+  font-family: $font-serif;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  font-family: $font-serif;
+  color: $gray-900;
+  line-height: 1.2;
+}
+
+.section-subtitle {
+  color: $gray-500;
+  margin-top: $space-3;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+// Stars
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  color: $gold;
+}
+
+// Divider
+.divider {
+  height: 1px;
+  background: $gray-200;
+  margin-block: $space-6;
+}
+
+// Page wrapper
+.page {
+  min-height: calc(100vh - $header-height);
+}
+
+// Error / success messages
+.form-error {
+  font-size: 0.8125rem;
+  color: $error;
+  margin-top: $space-1;
+}
+
+.alert {
+  padding: $space-4;
+  border-radius: $radius-lg;
+  font-size: 0.9375rem;
+  margin-bottom: $space-5;
+
+  &--error {
+    background: $error-light;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+  }
+
+  &--success {
+    background: $success-light;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+  }
+}
+
+// Loading spinner
+.spinner {
+  width: 2rem;
+  height: 2rem;
+  border: 3px solid $gray-200;
+  border-top-color: $gold;
+  border-radius: $radius-full;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-container {
+  @include flex-center;
+  min-height: 20rem;
+}
+
+// Empty state
+.empty-state {
+  @include flex-center;
+  flex-direction: column;
+  gap: $space-4;
+  min-height: 16rem;
+  text-align: center;
+  color: $gray-400;
+
+  h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: $gray-600;
+  }
+
+  p {
+    font-size: 0.9375rem;
+    max-width: 24rem;
+  }
+}

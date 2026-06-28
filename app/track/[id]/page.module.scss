@@ -1,0 +1,304 @@
+@use '../../../styles/shared' as *;
+
+.page {
+  @include container;
+  padding-block: $space-10;
+  min-height: calc(100vh - $header-height);
+}
+
+.center {
+  @include flex-center;
+  flex-direction: column;
+  gap: $space-4;
+  min-height: 60vh;
+}
+
+.errorIcon {
+  font-size: 3rem;
+}
+
+.errorMsg {
+  font-size: 1rem;
+  color: $gray-500;
+  text-align: center;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+// HEADER
+.header {
+  text-align: center;
+  margin-bottom: $space-8;
+}
+
+.title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  font-family: $font-serif;
+  color: $gray-900;
+}
+
+.orderId {
+  font-size: 1rem;
+  font-weight: 600;
+  color: $primary;
+  font-family: monospace;
+  margin-top: $space-2;
+}
+
+.orderDate {
+  font-size: 0.875rem;
+  color: $gray-400;
+  margin-top: $space-1;
+}
+
+// TERMINAL BANNER
+.terminalBanner {
+  @include flex-center;
+  gap: $space-3;
+  padding: $space-5;
+  border-radius: $radius-2xl;
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: $space-6;
+
+  &[data-status='delivered']        { background: $success-light; color: darken($success, 10%); }
+  &[data-status='cancelled']        { background: $error-light;   color: darken($error, 10%);   }
+  &[data-status='returned']         { background: $gray-100;      color: $gray-600; }
+  &[data-status='return-requested'] { background: $warning-light; color: darken($warning, 20%); }
+}
+
+.terminalIcon { font-size: 1.5rem; }
+.terminalLabel { text-transform: capitalize; }
+
+// STEPPER
+.stepper {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: $space-8;
+  overflow-x: auto;
+  padding-bottom: $space-2;
+  gap: 0;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-width: 64px;
+  text-align: center;
+  color: $gray-300;
+  position: relative;
+
+  &--done {
+    color: $success;
+
+    .stepIcon {
+      background: $success-light;
+      border-color: $success;
+    }
+
+    .stepLine {
+      background: $success;
+    }
+  }
+
+  &--current {
+    color: $primary;
+
+    .stepIcon {
+      background: $primary-100;
+      border-color: $primary;
+      box-shadow: 0 0 0 3px rgba($primary, 0.15);
+      transform: scale(1.15);
+    }
+  }
+}
+
+.stepIconWrap {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: center;
+  position: relative;
+}
+
+.stepIcon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: $radius-full;
+  border: 2px solid $gray-200;
+  background: $gray-50;
+  @include flex-center;
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: $transition-fast;
+  position: relative;
+  z-index: 1;
+}
+
+.stepLine {
+  position: absolute;
+  left: calc(50% + 1.25rem);
+  right: -50%;
+  height: 2px;
+  background: $gray-200;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.stepLabel {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  margin-top: $space-2;
+  line-height: 1.2;
+  color: inherit;
+}
+
+// BODY
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+// CARDS
+.card {
+  background: $white;
+  border-radius: $radius-2xl;
+  padding: $space-6;
+  box-shadow: $shadow-sm;
+}
+
+.cardTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: $gray-900;
+  margin-bottom: $space-4;
+}
+
+// INFO GRID
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-4;
+
+  @include respond-to(sm) { grid-template-columns: 1fr; }
+}
+
+.infoLabel {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: $gray-400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: $space-1;
+}
+
+.infoValue {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: $gray-900;
+  font-family: monospace;
+}
+
+// TRACKING TIMELINE
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.timelineItem {
+  display: flex;
+  gap: $space-4;
+  padding-bottom: $space-4;
+  position: relative;
+
+  &:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    top: 1.5rem;
+    bottom: 0;
+    width: 2px;
+    background: $gray-100;
+  }
+
+  &--latest .timelineDot {
+    background: $primary;
+    box-shadow: 0 0 0 3px rgba($primary, 0.2);
+  }
+
+  &--latest .timelineStatus {
+    color: $primary;
+  }
+}
+
+.timelineDot {
+  width: 1rem;
+  height: 1rem;
+  border-radius: $radius-full;
+  background: $gray-300;
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.timelineContent {
+  flex: 1;
+  padding-bottom: $space-2;
+}
+
+.timelineStatus {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: $gray-900;
+}
+
+.timelineLocation {
+  font-weight: 400;
+  color: $gray-400;
+}
+
+.timelineNote {
+  font-size: 0.875rem;
+  color: $gray-500;
+  margin-top: $space-1;
+}
+
+.timelineTime {
+  font-size: 0.8125rem;
+  color: $gray-400;
+  margin-top: $space-1;
+}
+
+// DELIVERY ADDRESS
+.address {
+  font-size: 0.9375rem;
+  color: $gray-700;
+  line-height: 1.7;
+}
+
+// SUMMARY
+.summaryRow {
+  @include flex-between;
+  padding: $space-3 0;
+  border-bottom: 1px solid $gray-100;
+  font-size: 0.9375rem;
+  color: $gray-600;
+
+  &:last-child { border-bottom: none; }
+}
+
+.summaryTotal {
+  font-weight: 700;
+  color: $gray-900;
+  font-family: $font-serif;
+}

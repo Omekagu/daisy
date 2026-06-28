@@ -1,0 +1,228 @@
+@use '../../styles/shared' as *;
+
+.page {
+  @include container;
+  padding-block: $space-12;
+  min-height: calc(100vh - $header-height);
+}
+
+.title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  font-family: $font-serif;
+  color: $gray-900;
+  margin-bottom: $space-8;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 24rem;
+  gap: $space-8;
+  align-items: start;
+
+  @include respond-to(lg) { grid-template-columns: 1fr; }
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.item {
+  background: $white;
+  border-radius: $radius-2xl;
+  padding: $space-5;
+  display: flex;
+  gap: $space-5;
+  box-shadow: $shadow-sm;
+
+  @include respond-to(sm) {
+    flex-direction: column;
+    gap: $space-4;
+  }
+}
+
+.itemImage {
+  width: 6rem;
+  height: 7rem;
+  border-radius: $radius-xl;
+  object-fit: cover;
+  background: $gray-100;
+  flex-shrink: 0;
+}
+
+.itemImagePlaceholder {
+  width: 6rem;
+  height: 7rem;
+  border-radius: $radius-xl;
+  background: $primary-100;
+  @include flex-center;
+  color: $primary;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.itemInfo {
+  flex: 1;
+}
+
+.itemTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: $gray-900;
+  margin-bottom: $space-2;
+  @include truncate(2);
+}
+
+.itemPrice {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: $primary;
+  margin-bottom: $space-4;
+}
+
+.itemActions {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  flex-wrap: wrap;
+}
+
+.qtyControl {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1.5px solid $gray-200;
+  border-radius: $radius-lg;
+  overflow: hidden;
+}
+
+.qtyBtn {
+  width: 2.25rem;
+  height: 2.25rem;
+  @include flex-center;
+  background: $gray-50;
+  font-size: 1rem;
+  font-weight: 600;
+  color: $gray-600;
+  transition: $transition-fast;
+  cursor: pointer;
+
+  &:hover {
+    background: $primary;
+    color: $white;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.qtyValue {
+  width: 2.5rem;
+  text-align: center;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: $gray-900;
+  border-inline: 1.5px solid $gray-200;
+  height: 2.25rem;
+  @include flex-center;
+}
+
+.removeBtn {
+  font-size: 0.875rem;
+  color: $error;
+  font-weight: 500;
+  transition: opacity 0.15s ease;
+  cursor: pointer;
+
+  &:hover { opacity: 0.7; }
+}
+
+// SUMMARY CARD
+.summary {
+  background: $white;
+  border-radius: $radius-2xl;
+  padding: $space-6;
+  box-shadow: $shadow-sm;
+  position: sticky;
+  top: calc($header-height + $space-4);
+}
+
+.summaryTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: $gray-900;
+  margin-bottom: $space-6;
+}
+
+.summaryRows {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  margin-bottom: $space-6;
+}
+
+.summaryRow {
+  @include flex-between;
+  font-size: 0.9375rem;
+  color: $gray-600;
+}
+
+.summaryRowTotal {
+  @include flex-between;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: $gray-900;
+  padding-top: $space-4;
+  border-top: 2px solid $gray-100;
+}
+
+.checkoutBtn {
+  @include btn($primary, $white, $primary-dark);
+  width: 100%;
+  font-size: 1rem;
+  padding: 0.875rem;
+  margin-bottom: $space-3;
+}
+
+.continueLink {
+  display: block;
+  text-align: center;
+  font-size: 0.9375rem;
+  color: $gray-500;
+  transition: color 0.15s ease;
+
+  &:hover { color: $primary; }
+}
+
+.empty {
+  text-align: center;
+  padding: $space-16;
+  color: $gray-400;
+
+  .emptyIcon {
+    font-size: 4rem;
+    margin-bottom: $space-4;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: $gray-600;
+    margin-bottom: $space-2;
+  }
+
+  p {
+    font-size: 0.9375rem;
+    margin-bottom: $space-8;
+    color: $gray-400;
+  }
+}
+
+.shopBtn {
+  @include btn($primary, $white, $primary-dark);
+  font-size: 1rem;
+}

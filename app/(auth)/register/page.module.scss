@@ -1,0 +1,156 @@
+@use '../../../styles/shared' as *;
+
+.page {
+  min-height: calc(100vh - $header-height);
+  @include flex-center;
+  padding: $space-12 $space-4;
+  background: $cream;
+}
+
+.card {
+  width: 100%;
+  max-width: 28rem;
+  background: $white;
+  border-radius: $radius-2xl;
+  padding: $space-10;
+  box-shadow: $shadow-lg;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: $space-8;
+}
+
+.logo {
+  font-family: $font-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  @include gradient-text;
+  display: inline-block;
+  margin-bottom: $space-6;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $gray-900;
+  margin-bottom: $space-2;
+}
+
+.subtitle {
+  font-size: 0.9375rem;
+  color: $gray-500;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.label {
+  @include label;
+}
+
+.input {
+  @include input;
+}
+
+.inputError {
+  border-color: $error;
+  &:focus { box-shadow: 0 0 0 3px rgba($error, 0.12); }
+}
+
+.select {
+  @include input;
+  cursor: pointer;
+}
+
+.fieldError {
+  font-size: 0.8125rem;
+  color: $error;
+}
+
+.roleGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-3;
+}
+
+.roleOption {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  padding: $space-4;
+  border: 2px solid $gray-200;
+  border-radius: $radius-xl;
+  cursor: pointer;
+  transition: $transition;
+  text-align: center;
+
+  input { @include visually-hidden; }
+
+  .roleIcon {
+    font-size: 1.5rem;
+    margin-bottom: $space-1;
+  }
+
+  .roleLabel {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: $gray-700;
+  }
+
+  .roleDesc {
+    font-size: 0.75rem;
+    color: $gray-400;
+  }
+
+  &:has(input:checked) {
+    border-color: $primary;
+    background: $primary-50;
+
+    .roleLabel { color: $primary; }
+  }
+
+  &:hover:not(:has(input:checked)) {
+    border-color: $gray-300;
+    background: $gray-50;
+  }
+}
+
+.submitBtn {
+  @include btn($primary, $white, $primary-dark);
+  width: 100%;
+  font-size: 1rem;
+  padding: 0.875rem;
+  margin-top: $space-2;
+}
+
+.loginLink {
+  text-align: center;
+  font-size: 0.9375rem;
+  color: $gray-500;
+  margin-top: $space-5;
+
+  a {
+    color: $primary;
+    font-weight: 600;
+    &:hover { text-decoration: underline; }
+  }
+}
+
+.error {
+  background: $error-light;
+  color: darken($error, 12%);
+  border: 1px solid lighten($error, 25%);
+  border-radius: $radius-lg;
+  padding: $space-3 $space-4;
+  font-size: 0.9375rem;
+}

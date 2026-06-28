@@ -1,0 +1,305 @@
+@use '../styles/shared' as *;
+
+// ── Announcement strip ────────────────────────────────────────────────────────
+.announce {
+  background: $ink;
+  color: rgba($white, 0.85);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: center;
+  padding: 0.45rem $space-4;
+  letter-spacing: 0.01em;
+
+  a {
+    color: $gold;
+    font-weight: 700;
+    margin-left: $space-2;
+    text-decoration: underline;
+    text-decoration-color: rgba($gold, 0.4);
+
+    &:hover { text-decoration-color: $gold; }
+  }
+}
+
+// ── Main header ───────────────────────────────────────────────────────────────
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: $white;
+  box-shadow: 0 1px 0 $gray-100, $shadow-xs;
+}
+
+.inner {
+  @include container;
+  @include flex-between;
+  height: $header-height;
+  gap: $space-4;
+}
+
+// Logo
+.logo {
+  font-family: $font-serif;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: $ink;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+
+  .logoAccent {
+    color: $gold;
+  }
+}
+
+// Search
+.searchWrap {
+  flex: 1;
+  max-width: 480px;
+  position: relative;
+
+  @include respond-to(lg) { display: none; }
+}
+
+.searchIcon {
+  position: absolute;
+  left: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $gray-400;
+  pointer-events: none;
+}
+
+.searchInput {
+  @include input;
+  padding-left: 2.5rem;
+  padding-block: 0.5625rem;
+  border-radius: $radius-full;
+  font-size: 0.875rem;
+  border-color: $gray-200;
+  background: $gray-50;
+
+  &:focus {
+    background: $white;
+    border-color: $gold;
+    box-shadow: 0 0 0 3px rgba($gold, 0.15);
+  }
+}
+
+// Nav
+.nav {
+  display: flex;
+  align-items: center;
+  gap: $space-6;
+
+  @include respond-to(lg) { display: none; }
+}
+
+.navLink {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $gray-600;
+  transition: color 0.15s ease;
+  position: relative;
+  white-space: nowrap;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: $gold;
+    border-radius: $radius-full;
+    transition: width 0.2s ease;
+  }
+
+  &:hover {
+    color: $ink;
+    &::after { width: 100%; }
+  }
+}
+
+// Actions
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  flex-shrink: 0;
+}
+
+.iconBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: $radius-full;
+  color: $gray-600;
+  transition: $transition;
+
+  &:hover {
+    background: $ink-50;
+    color: $ink;
+  }
+}
+
+.cartCount {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  padding-inline: 3px;
+  background: $gold;
+  color: $white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  border-radius: $radius-full;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.authLinks {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+
+  @include respond-to(lg) { display: none; }
+}
+
+.loginLink {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $gray-600;
+  padding: $space-2 $space-3;
+  border-radius: $radius-md;
+  transition: $transition-fast;
+
+  &:hover { color: $ink; background: $gray-100; }
+}
+
+.signupBtn {
+  @include btn($gold, $ink, $gold-dark);
+  padding: 0.5rem 1.125rem;
+  font-size: 0.875rem;
+}
+
+.userSection {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+
+  @include respond-to(lg) { display: none; }
+}
+
+.greeting {
+  font-size: 0.8125rem;
+  color: $gray-500;
+}
+
+.dashLink {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $gold-dark;
+  transition: color 0.15s ease;
+
+  &:hover { color: $gold; }
+}
+
+.logoutBtn {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: $gray-500;
+  cursor: pointer;
+  transition: color 0.15s ease;
+
+  &:hover { color: $error; }
+}
+
+.menuBtn {
+  display: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  color: $gray-600;
+  border-radius: $radius-lg;
+  transition: $transition;
+
+  &:hover { background: $gray-100; color: $ink; }
+
+  @include respond-to(lg) { display: flex; }
+}
+
+// Mobile menu
+.mobileMenu {
+  background: $white;
+  border-top: 1px solid $gray-100;
+  padding: $space-3 $container-padding-mobile $space-5;
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  animation: slideDown 0.18s ease;
+}
+
+.mobileSearch {
+  position: relative;
+  margin-bottom: $space-3;
+
+  svg {
+    position: absolute;
+    left: 0.875rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $gray-400;
+  }
+}
+
+.mobileSearchInput {
+  @include input;
+  padding-left: 2.5rem;
+  font-size: 0.875rem;
+  border-radius: $radius-full;
+  background: $gray-50;
+}
+
+.mobileLink {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3 $space-2;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: $gray-700;
+  border-radius: $radius-lg;
+  transition: $transition;
+
+  &:hover {
+    background: $gold-50;
+    color: $ink;
+    padding-left: $space-4;
+  }
+}
+
+.mobileDivider {
+  height: 1px;
+  background: $gray-100;
+  margin-block: $space-2;
+}
+
+.mobileSignup {
+  @include btn($gold, $ink, $gold-dark);
+  width: 100%;
+  margin-top: $space-3;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

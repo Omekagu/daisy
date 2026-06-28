@@ -1,0 +1,70 @@
+@use '../../styles/shared' as *;
+
+.page {
+  @include container;
+  min-height: calc(100vh - $header-height);
+  @include flex-center;
+  padding-block: $space-16;
+}
+
+.box {
+  background: $white;
+  border-radius: $radius-2xl;
+  box-shadow: $shadow-md;
+  padding: $space-10 $space-12;
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+
+  @include respond-to(sm) {
+    padding: $space-8 $space-6;
+  }
+}
+
+.icon {
+  font-size: 3rem;
+  margin-bottom: $space-5;
+}
+
+.title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  font-family: $font-serif;
+  color: $gray-900;
+  margin-bottom: $space-3;
+}
+
+.subtitle {
+  font-size: 0.9375rem;
+  color: $gray-500;
+  margin-bottom: $space-6;
+}
+
+.form {
+  display: flex;
+  gap: $space-3;
+  flex-direction: column;
+}
+
+.input {
+  @include input;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.btn {
+  @include btn($primary, $white, $primary-dark);
+  font-size: 1rem;
+  width: 100%;
+}
+
+.hint {
+  font-size: 0.8125rem;
+  color: $gray-400;
+  margin-top: $space-5;
+
+  a {
+    color: $primary;
+    text-decoration: underline;
+  }
+}

@@ -1,0 +1,353 @@
+@use '../../../styles/shared' as *;
+
+.page {
+  @include container;
+  padding-block: $space-12;
+  min-height: calc(100vh - $header-height);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-12;
+  align-items: start;
+
+  @include respond-to(lg) {
+    grid-template-columns: 1fr;
+    gap: $space-8;
+  }
+}
+
+// GALLERY
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.mainImage {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: $radius-2xl;
+  overflow: hidden;
+  background: $gray-100;
+}
+
+.mainImg {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+.mainPlaceholder {
+  width: 100%;
+  height: 100%;
+  @include flex-center;
+  flex-direction: column;
+  gap: $space-3;
+  background: linear-gradient(135deg, $primary-100, lighten($primary, 25%));
+  color: $primary;
+  font-size: 4rem;
+}
+
+.thumbRow {
+  display: flex;
+  gap: $space-2;
+  overflow-x: auto;
+}
+
+.thumb {
+  flex-shrink: 0;
+  width: 4.5rem;
+  height: 5rem;
+  border-radius: $radius-xl;
+  overflow: hidden;
+  background: $gray-100;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.15s ease;
+
+  &--active {
+    border-color: $primary;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// INFO
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.breadcrumb {
+  font-size: 0.875rem;
+  color: $gray-400;
+  display: flex;
+  gap: $space-2;
+
+  a {
+    &:hover {
+      color: $primary;
+    }
+  }
+  span {
+    color: $gray-300;
+  }
+}
+
+.title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  font-family: $font-serif;
+  color: $gray-900;
+  line-height: 1.2;
+}
+
+.ratingRow {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+  color: $gold;
+}
+
+.ratingText {
+  font-size: 0.9375rem;
+  color: $gray-500;
+}
+
+.sellerLink {
+  font-size: 0.9375rem;
+  color: $gray-500;
+
+  a {
+    color: $primary;
+    font-weight: 500;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.pricing {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding: $space-5;
+  background: $cream;
+  border-radius: $radius-xl;
+}
+
+.price {
+  font-size: 2rem;
+  font-weight: 800;
+  color: $gray-900;
+  letter-spacing: -0.02em;
+}
+
+.wholesaleBox {
+  background: lighten($gold, 40%);
+  border: 1px solid lighten($gold, 20%);
+  border-radius: $radius-lg;
+  padding: $space-3 $space-4;
+  font-size: 0.875rem;
+  color: $gold-dark;
+
+  strong {
+    font-weight: 700;
+  }
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-3;
+}
+
+.spec {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+
+  .specLabel {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: $gray-400;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .specValue {
+    font-size: 0.9375rem;
+    color: $gray-700;
+    font-weight: 500;
+    text-transform: capitalize;
+  }
+}
+
+.stockBadge {
+  font-size: 0.875rem;
+  font-weight: 600;
+
+  &--in {
+    color: $success;
+  }
+  &--low {
+    color: $warning;
+  }
+  &--out {
+    color: $error;
+  }
+}
+
+.description {
+  font-size: 0.9375rem;
+  color: $gray-600;
+  line-height: 1.8;
+}
+
+.qtyRow {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  flex-wrap: wrap;
+}
+
+.qtyLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $gray-700;
+  white-space: nowrap;
+}
+
+.qtyControl {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid $gray-200;
+  border-radius: $radius-lg;
+  overflow: hidden;
+}
+
+.qtyBtn {
+  width: 2.5rem;
+  height: 2.5rem;
+  @include flex-center;
+  background: $gray-50;
+  font-size: 1rem;
+  font-weight: 700;
+  color: $gray-600;
+  cursor: pointer;
+  transition: $transition-fast;
+
+  &:hover {
+    background: $primary;
+    color: $white;
+  }
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.qtyVal {
+  width: 3rem;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: $gray-900;
+  border-inline: 1.5px solid $gray-200;
+  height: 2.5rem;
+  @include flex-center;
+}
+
+.ctaRow {
+  display: flex;
+  gap: $space-3;
+  flex-wrap: wrap;
+}
+
+.addBtn {
+  @include btn($primary, $white, $primary-dark);
+  flex: 1;
+  font-size: 1rem;
+  padding: 0.875rem;
+}
+
+.buyBtn {
+  @include btn($gold, $white, $gold-dark);
+  flex: 1;
+  font-size: 1rem;
+  padding: 0.875rem;
+}
+
+// REVIEWS
+.reviews {
+  margin-top: $space-16;
+  padding-top: $space-10;
+  border-top: 2px solid $gray-100;
+}
+
+.reviewsTitle {
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-family: $font-serif;
+  color: $gray-900;
+  margin-bottom: $space-6;
+}
+
+.reviewsList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.review {
+  background: $white;
+  border-radius: $radius-xl;
+  padding: $space-5;
+  box-shadow: $shadow-xs;
+}
+
+.reviewHeader {
+  @include flex-between;
+  margin-bottom: $space-3;
+}
+
+.reviewerName {
+  font-weight: 600;
+  color: $gray-800;
+}
+
+.reviewDate {
+  font-size: 0.8125rem;
+  color: $gray-400;
+}
+
+.reviewStars {
+  display: flex;
+  gap: 2px;
+  color: $gold;
+  margin-bottom: $space-2;
+}
+
+.reviewComment {
+  font-size: 0.9375rem;
+  color: $gray-600;
+  line-height: 1.7;
+}
+
+.noReviews {
+  font-size: 0.9375rem;
+  color: $gray-400;
+  font-style: italic;
+}

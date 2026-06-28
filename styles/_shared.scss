@@ -1,0 +1,317 @@
+// =============================================================================
+// VARIABLES  — two-colour system: Ink + Gold
+// =============================================================================
+
+// ── Brand ────────────────────────────────────────────────────────────────────
+$ink:          #111111;
+$ink-light:    #2A2A2A;
+$ink-lighter:  #3D3D3D;
+$ink-50:       #F5F5F5;
+$ink-100:      #EBEBEB;
+
+$gold:         #C8922A;
+$gold-light:   #E8B86D;
+$gold-dark:    #A87520;
+$gold-50:      #FDF6E9;
+$gold-100:     #F5E6CC;
+
+// Map legacy names so all existing SCSS still compiles
+$primary:        $ink;
+$primary-light:  $ink-light;
+$primary-dark:   #000000;
+$primary-darker: #000000;
+$primary-50:     $ink-50;
+$primary-100:    $ink-100;
+
+// Accent alias
+$accent:      $gold;
+$accent-light: $gold-light;
+$accent-dark:  $gold-dark;
+
+// Neutrals
+$white:   #ffffff;
+$black:   #0a0a0a;
+$cream:   #faf9f7;
+
+$gray-50:  #f9fafb;
+$gray-100: #f3f4f6;
+$gray-200: #e5e7eb;
+$gray-300: #d1d5db;
+$gray-400: #9ca3af;
+$gray-500: #6b7280;
+$gray-600: #4b5563;
+$gray-700: #374151;
+$gray-800: #1f2937;
+$gray-900: #111827;
+
+// Semantic
+$success:       #10b981;
+$success-light: #d1fae5;
+$error:         #ef4444;
+$error-light:   #fee2e2;
+$warning:       #f59e0b;
+$warning-light: #fef3c7;
+
+// Typography
+$font-sans:  -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+$font-serif: Georgia, Cambria, 'Times New Roman', serif;
+
+// Spacing scale (4px base)
+$space-1:  0.25rem;
+$space-2:  0.5rem;
+$space-3:  0.75rem;
+$space-4:  1rem;
+$space-5:  1.25rem;
+$space-6:  1.5rem;
+$space-7:  1.75rem;
+$space-8:  2rem;
+$space-10: 2.5rem;
+$space-12: 3rem;
+$space-16: 4rem;
+$space-20: 5rem;
+$space-24: 6rem;
+
+// Radius
+$radius-sm:   0.375rem;
+$radius-md:   0.5rem;
+$radius-lg:   0.75rem;
+$radius-xl:   1rem;
+$radius-2xl:  1.5rem;
+$radius-full: 9999px;
+
+// Shadows
+$shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+$shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.05);
+$shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+$shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.04);
+
+// Transitions
+$transition-fast: all 0.15s ease;
+$transition:      all 0.2s ease;
+$transition-slow: all 0.3s ease;
+
+// Breakpoints
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+// Layout
+$container-max:            1280px;
+$container-padding:        $space-8;
+$container-padding-mobile: $space-4;
+$header-height:            3.75rem;
+$announce-height:          2.25rem;
+
+
+// =============================================================================
+// MIXINS
+// =============================================================================
+
+@mixin container {
+  width: 100%;
+  max-width: $container-max;
+  margin-inline: auto;
+  padding-inline: $container-padding;
+
+  @media (max-width: $bp-md) {
+    padding-inline: $container-padding-mobile;
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin respond-to($bp) {
+  @if      $bp == sm { @media (max-width: $bp-sm) { @content; } }
+  @else if $bp == md { @media (max-width: $bp-md) { @content; } }
+  @else if $bp == lg { @media (max-width: $bp-lg) { @content; } }
+  @else if $bp == xl { @media (max-width: $bp-xl) { @content; } }
+}
+
+@mixin gradient-text {
+  background: linear-gradient(135deg, $ink, $gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@mixin gradient-bg {
+  background: linear-gradient(135deg, $ink 0%, $ink-light 60%, $gold-dark 100%);
+}
+
+@mixin card {
+  background: $white;
+  border-radius: $radius-2xl;
+  box-shadow: $shadow-sm;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    box-shadow: $shadow-md;
+    transform: translateY(-2px);
+  }
+}
+
+@mixin btn($bg, $color, $hover-bg) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  background: $bg;
+  color: $color;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  font-family: $font-sans;
+  border: 2px solid transparent;
+  border-radius: $radius-full;
+  padding: 0.6875rem 1.75rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: $transition;
+  white-space: nowrap;
+  line-height: 1.5;
+
+  &:hover:not(:disabled) {
+    background: $hover-bg;
+    transform: translateY(-1px);
+  }
+
+  &:active { transform: translateY(0); }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+@mixin btn-outline($color, $hover-bg) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  background: transparent;
+  color: $color;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  font-family: $font-sans;
+  border: 2px solid $color;
+  border-radius: $radius-full;
+  padding: 0.6875rem 1.75rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: $transition;
+  white-space: nowrap;
+  line-height: 1.5;
+
+  &:hover:not(:disabled) {
+    background: $hover-bg;
+    color: $white;
+    border-color: $hover-bg;
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+@mixin input {
+  width: 100%;
+  background: $white;
+  border: 1.5px solid $gray-200;
+  border-radius: $radius-lg;
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+  font-family: $font-sans;
+  color: $gray-900;
+  transition: $transition;
+  outline: none;
+  appearance: none;
+
+  &::placeholder { color: $gray-400; }
+
+  &:focus {
+    border-color: $gold;
+    box-shadow: 0 0 0 3px rgba($gold, 0.15);
+  }
+
+  &:disabled {
+    background: $gray-50;
+    cursor: not-allowed;
+  }
+}
+
+@mixin label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $gray-700;
+  margin-bottom: $space-2;
+}
+
+@mixin section-padding {
+  padding-block: $space-20;
+
+  @include respond-to(md) { padding-block: $space-12; }
+}
+
+@mixin truncate($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@mixin overlay($opacity: 0.5) {
+  position: absolute;
+  inset: 0;
+  background: rgba($black, $opacity);
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@mixin grid-cols($cols, $gap: $space-6) {
+  display: grid;
+  grid-template-columns: repeat($cols, 1fr);
+  gap: $gap;
+}
+
+@mixin badge($bg, $color) {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  padding: 0.25rem 0.625rem;
+  background: $bg;
+  color: $color;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: $radius-full;
+  letter-spacing: 0.01em;
+}
