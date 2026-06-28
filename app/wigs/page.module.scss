@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use '../../styles/shared' as *;
 
 .page {
@@ -138,7 +139,7 @@
   &:has(input:checked) {
     border-color: $success;
     background: $success-light;
-    color: darken($success, 10%);
+    color: color.adjust($success, $lightness: -10%);
   }
 }
 

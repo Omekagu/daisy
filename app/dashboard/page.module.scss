@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use '../../styles/shared' as *;
 
 .page {
@@ -227,12 +228,12 @@
   font-weight: 500;
   padding: $space-1 $space-3;
   border-radius: $radius-md;
-  border: 1px solid lighten($error, 30%);
+  border: 1px solid color.adjust($error, $lightness: 30%);
   background: $error-light;
   cursor: pointer;
   transition: $transition-fast;
 
-  &:hover { background: lighten($error-light, 3%); }
+  &:hover { background: color.adjust($error-light, $lightness: 3%); }
 }
 
 // Status badges
@@ -243,21 +244,21 @@
   font-weight: 600;
   white-space: nowrap;
 
-  &--pending          { @include badge($warning-light, darken($warning, 20%)); }
-  &--paid             { @include badge($success-light, darken($success, 10%)); }
-  &--active           { @include badge($success-light, darken($success, 10%)); }
+  &--pending          { @include badge($warning-light, color.adjust($warning, $lightness: -20%)); }
+  &--paid             { @include badge($success-light, color.adjust($success, $lightness: -10%)); }
+  &--active           { @include badge($success-light, color.adjust($success, $lightness: -10%)); }
   &--confirmed        { @include badge($primary-100, $primary-dark); }
   &--processing       { @include badge($primary-100, $primary-dark); }
   &--packed           { @include badge($primary-100, $primary-dark); }
   &--dispatched       { @include badge($primary-100, $primary-dark); }
   &--in-transit       { @include badge($primary-100, $primary-dark); }
-  &--out-for-delivery { @include badge($warning-light, darken($warning, 20%)); }
+  &--out-for-delivery { @include badge($warning-light, color.adjust($warning, $lightness: -20%)); }
   &--shipped          { @include badge($primary-100, $primary-dark); }
-  &--delivered        { @include badge($success-light, darken($success, 10%)); }
+  &--delivered        { @include badge($success-light, color.adjust($success, $lightness: -10%)); }
   &--returned         { @include badge($gray-100, $gray-600); }
-  &--return-requested { @include badge($error-light, darken($error, 10%)); }
-  &--cancelled        { @include badge($error-light, darken($error, 10%)); }
-  &--overdue          { @include badge($error-light, darken($error, 10%)); }
+  &--return-requested { @include badge($error-light, color.adjust($error, $lightness: -10%)); }
+  &--cancelled        { @include badge($error-light, color.adjust($error, $lightness: -10%)); }
+  &--overdue          { @include badge($error-light, color.adjust($error, $lightness: -10%)); }
 }
 
 .empty {

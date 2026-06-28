@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use '../../../styles/shared' as *;
 
 .page {
@@ -148,8 +149,8 @@
 
 .error {
   background: $error-light;
-  color: darken($error, 12%);
-  border: 1px solid lighten($error, 25%);
+  color: color.adjust($error, $lightness: -12%);
+  border: 1px solid color.adjust($error, $lightness: 25%);
   border-radius: $radius-lg;
   padding: $space-3 $space-4;
   font-size: 0.9375rem;

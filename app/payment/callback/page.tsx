@@ -1,11 +1,22 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { verifyPayment } from '@/lib/api';
 
-export default function PaymentCallbackPage() {
+const containerStyle: React.CSSProperties = {
+  minHeight: '60vh',
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  justifyContent: 'center',
+  textAlign: 'center',
+  padding: '2rem',
+  gap: '1.5rem',
+};
+
+function PaymentCallbackInner() {
   const searchParams = useSearchParams();
   const reference = searchParams.get('reference') || searchParams.get('trxref');
   const [status, setStatus] = useState<'loading' | 'success' | 'failed'>('loading');
@@ -18,17 +29,6 @@ export default function PaymentCallbackPage() {
       })
       .catch(() => setStatus('failed'));
   }, [reference]);
-
-  const containerStyle: React.CSSProperties = {
-    minHeight: '60vh',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
-    textAlign: 'center',
-    padding: '2rem',
-    gap: '1.5rem',
-  };
 
   if (status === 'loading') {
     return (
@@ -67,5 +67,18 @@ export default function PaymentCallbackPage() {
       </p>
       <Link href="/cart" className="btn-primary">Back to Cart</Link>
     </div>
+  );
+}
+
+export default function PaymentCallbackPage() {
+  return (
+    <Suspense fallback={
+      <div style={containerStyle}>
+        <div className="spinner" />
+        <p style={{ color: '#6b7280' }}>Loading…</p>
+      </div>
+    }>
+      <PaymentCallbackInner />
+    </Suspense>
   );
 }

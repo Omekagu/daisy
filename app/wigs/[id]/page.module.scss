@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use '../../../styles/shared' as *;
 
 .page {
@@ -44,7 +45,7 @@
   @include flex-center;
   flex-direction: column;
   gap: $space-3;
-  background: linear-gradient(135deg, lighten($rose, 20%), $primary-100);
+  background: linear-gradient(135deg, color.adjust($rose, $lightness: 20%), $primary-100);
   color: $primary;
   font-size: 4rem;
 }
@@ -106,12 +107,12 @@
 
   &--available {
     background: $success-light;
-    color: darken($success, 12%);
+    color: color.adjust($success, $lightness: -12%);
   }
 
   &--unavailable {
     background: $error-light;
-    color: darken($error, 12%);
+    color: color.adjust($error, $lightness: -12%);
   }
 }
 
@@ -248,7 +249,7 @@
 }
 
 .rentBtn {
-  @include btn($rose, $white, darken($rose, 10%));
+  @include btn($rose, $white, color.adjust($rose, $lightness: -10%));
   width: 100%;
   font-size: 1rem;
   padding: 0.875rem;

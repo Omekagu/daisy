@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use '../../../styles/shared' as *;
 
 .page {
@@ -65,10 +66,10 @@
   font-weight: 700;
   margin-bottom: $space-6;
 
-  &[data-status='delivered']        { background: $success-light; color: darken($success, 10%); }
-  &[data-status='cancelled']        { background: $error-light;   color: darken($error, 10%);   }
+  &[data-status='delivered']        { background: $success-light; color: color.adjust($success, $lightness: -10%); }
+  &[data-status='cancelled']        { background: $error-light;   color: color.adjust($error, $lightness: -10%);   }
   &[data-status='returned']         { background: $gray-100;      color: $gray-600; }
-  &[data-status='return-requested'] { background: $warning-light; color: darken($warning, 20%); }
+  &[data-status='return-requested'] { background: $warning-light; color: color.adjust($warning, $lightness: -20%); }
 }
 
 .terminalIcon { font-size: 1.5rem; }

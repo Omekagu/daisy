@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { SlidersHorizontal, Scissors } from 'lucide-react';
 import WigCard from '@/components/WigCard';
@@ -12,7 +12,7 @@ const CATEGORIES = ['lace-front', 'full-lace', 'headband', 'u-part', 'v-part', '
 const TEXTURES = ['straight', 'wavy', 'curly', 'kinky', 'deep-wave', 'loose-wave'];
 const HAIR_TYPES = ['human', 'synthetic'];
 
-export default function WigsPage() {
+function WigsPageInner() {
   const searchParams = useSearchParams();
 
   const [wigs, setWigs] = useState<Wig[]>([]);
@@ -203,5 +203,13 @@ export default function WigsPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function WigsPage() {
+  return (
+    <Suspense fallback={<div style={{ display: 'flex', justifyContent: 'center', padding: '4rem' }}><div className="spinner" /></div>}>
+      <WigsPageInner />
+    </Suspense>
   );
 }

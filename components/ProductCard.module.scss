@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use '../styles/shared' as *;
 
 .card {
@@ -47,7 +48,7 @@
 }
 
 .badgeWholesale {
-  @include badge(rgba($gold, 0.9), darken($gold-dark, 10%));
+  @include badge(rgba($gold, 0.9), color.adjust($gold-dark, $lightness: -10%));
   backdrop-filter: blur(4px);
 }
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { SlidersHorizontal, Search, Package } from 'lucide-react';
 import ProductCard from '@/components/ProductCard';
@@ -12,7 +12,7 @@ const CATEGORIES = ['raw-hair', 'bundles', 'closure', 'frontal', 'tape-in', 'cli
 const TEXTURES = ['straight', 'wavy', 'curly', 'kinky', 'deep-wave', 'loose-wave'];
 const HAIR_TYPES = ['human', 'synthetic'];
 
-export default function ProductsPage() {
+function ProductsPageInner() {
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -224,5 +224,13 @@ export default function ProductsPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function ProductsPage() {
+  return (
+    <Suspense fallback={<div style={{ display: 'flex', justifyContent: 'center', padding: '4rem' }}><div className="spinner" /></div>}>
+      <ProductsPageInner />
+    </Suspense>
   );
 }

@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use '../styles/shared' as *;
 
 .page {
@@ -464,11 +465,11 @@
 // PENDING NOTICE (seller)
 .pendingNotice {
   background: $warning-light;
-  border: 1px solid darken($warning-light, 6%);
+  border: 1px solid color.adjust($warning-light, $lightness: -6%);
   border-radius: $radius-lg;
   padding: $space-4;
   font-size: 0.875rem;
-  color: darken($warning, 25%);
+  color: color.adjust($warning, $lightness: -25%);
   display: flex;
   gap: $space-3;
   align-items: flex-start;
@@ -511,7 +512,7 @@
 
 .error {
   background: $error-light;
-  color: darken($error, 10%);
+  color: color.adjust($error, $lightness: -10%);
   border-radius: $radius-lg;
   padding: $space-4;
   font-size: 0.9375rem;
@@ -520,7 +521,7 @@
 
 .success {
   background: $success-light;
-  color: darken($success, 10%);
+  color: color.adjust($success, $lightness: -10%);
   border-radius: $radius-lg;
   padding: $space-4;
   font-size: 0.9375rem;

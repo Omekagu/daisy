@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use '../../styles/shared' as *;
 
 .page {
@@ -179,13 +180,13 @@
   font-weight: 500;
   padding: $space-1 $space-3;
   border-radius: $radius-md;
-  border: 1px solid lighten($error, 30%);
+  border: 1px solid color.adjust($error, $lightness: 30%);
   background: $error-light;
   cursor: pointer;
   transition: $transition-fast;
   white-space: nowrap;
 
-  &:hover { background: lighten($error-light, 3%); }
+  &:hover { background: color.adjust($error-light, $lightness: 3%); }
 }
 
 .statusSelect {
@@ -211,27 +212,27 @@
   font-weight: 600;
   white-space: nowrap;
 
-  &--pending    { @include badge($warning-light, darken($warning, 20%)); }
-  &--paid       { @include badge($success-light, darken($success, 10%)); }
-  &--active     { @include badge($success-light, darken($success, 10%)); }
+  &--pending    { @include badge($warning-light, color.adjust($warning, $lightness: -20%)); }
+  &--paid       { @include badge($success-light, color.adjust($success, $lightness: -10%)); }
+  &--active     { @include badge($success-light, color.adjust($success, $lightness: -10%)); }
   &--processing { @include badge($primary-100, $primary-dark); }
   &--shipped    { @include badge($primary-100, $primary-dark); }
-  &--delivered  { @include badge($success-light, darken($success, 10%)); }
+  &--delivered  { @include badge($success-light, color.adjust($success, $lightness: -10%)); }
   &--returned   { @include badge($gray-100, $gray-600); }
-  &--cancelled  { @include badge($error-light, darken($error, 10%)); }
-  &--overdue    { @include badge($error-light, darken($error, 10%)); }
+  &--cancelled  { @include badge($error-light, color.adjust($error, $lightness: -10%)); }
+  &--overdue    { @include badge($error-light, color.adjust($error, $lightness: -10%)); }
   &--buyer           { @include badge($primary-100, $primary-dark); }
-  &--seller          { @include badge($success-light, darken($success, 10%)); }
-  &--admin           { @include badge($warning-light, darken($warning, 20%)); }
-  &--pending         { @include badge($warning-light, darken($warning, 20%)); }
-  &--approved        { @include badge($success-light, darken($success, 10%)); }
-  &--rejected        { @include badge($error-light, darken($error, 10%)); }
+  &--seller          { @include badge($success-light, color.adjust($success, $lightness: -10%)); }
+  &--admin           { @include badge($warning-light, color.adjust($warning, $lightness: -20%)); }
+  &--pending         { @include badge($warning-light, color.adjust($warning, $lightness: -20%)); }
+  &--approved        { @include badge($success-light, color.adjust($success, $lightness: -10%)); }
+  &--rejected        { @include badge($error-light, color.adjust($error, $lightness: -10%)); }
   &--confirmed       { @include badge($primary-100, $primary-dark); }
   &--packed          { @include badge($primary-100, $primary-dark); }
   &--dispatched      { @include badge($primary-100, $primary-dark); }
   &--in_transit      { @include badge($primary-100, $primary-dark); }
-  &--out_for_delivery { @include badge($warning-light, darken($warning, 20%)); }
-  &--return_requested { @include badge($error-light, darken($error, 10%)); }
+  &--out_for_delivery { @include badge($warning-light, color.adjust($warning, $lightness: -20%)); }
+  &--return_requested { @include badge($error-light, color.adjust($error, $lightness: -10%)); }
   &--returned        { @include badge($gray-100, $gray-600); }
 }
 
@@ -329,7 +330,7 @@
   transition: $transition-fast;
   white-space: nowrap;
 
-  &:hover:not(:disabled) { background: darken($success, 8%); }
+  &:hover:not(:disabled) { background: color.adjust($success, $lightness: -8%); }
   &:disabled { opacity: 0.5; cursor: not-allowed; }
 }
 
@@ -339,13 +340,13 @@
   font-weight: 600;
   padding: $space-1 $space-3;
   border-radius: $radius-md;
-  border: 1px solid lighten($error, 30%);
+  border: 1px solid color.adjust($error, $lightness: 30%);
   background: $error-light;
   cursor: pointer;
   transition: $transition-fast;
   white-space: nowrap;
 
-  &:hover:not(:disabled) { background: lighten($error-light, 3%); }
+  &:hover:not(:disabled) { background: color.adjust($error-light, $lightness: 3%); }
   &:disabled { opacity: 0.5; cursor: not-allowed; }
 }
 
@@ -477,7 +478,7 @@
 
 // LOGISTICS EXPANDED ROW
 .logisticsRow {
-  background: lighten($primary-50, 2%);
+  background: color.adjust($primary-50, $lightness: 2%);
   padding: 0 !important;
 }
 

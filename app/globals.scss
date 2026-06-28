@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use '../styles/shared' as *;
 
 // =============================================================================
@@ -125,15 +126,15 @@ button {
 
 // Badges
 .badge-success {
-  @include badge($success-light, darken($success, 10%));
+  @include badge($success-light, color.adjust($success, $lightness: -10%));
 }
 
 .badge-error {
-  @include badge($error-light, darken($error, 10%));
+  @include badge($error-light, color.adjust($error, $lightness: -10%));
 }
 
 .badge-warning {
-  @include badge($warning-light, darken($warning, 15%));
+  @include badge($warning-light, color.adjust($warning, $lightness: -15%));
 }
 
 .badge-primary {

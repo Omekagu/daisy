@@ -413,7 +413,7 @@ export default function AdminPage() {
                       <td className={styles.td}>{u.email}</td>
                       <td className={styles.td}>
                         <select className={styles.roleSelect} value={u.role}
-                          disabled={busy || u._id === user._id}
+                          disabled={busy || u._id === user.id}
                           onChange={e => handleRoleChange(u._id, e.target.value)}>
                           <option value="buyer">buyer</option>
                           <option value="seller">seller</option>
@@ -423,7 +423,7 @@ export default function AdminPage() {
                       <td className={styles.td}>{u.phone || '—'}</td>
                       <td className={styles.td}>{new Date(u.createdAt).toLocaleDateString()}</td>
                       <td className={styles.td}>
-                        <button className={styles.deleteBtn} disabled={busy || u._id === user._id}
+                        <button className={styles.deleteBtn} disabled={busy || u._id === user.id}
                           onClick={() => handleDeleteUser(u._id, u.name)}>Delete</button>
                       </td>
                     </tr>
